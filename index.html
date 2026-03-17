@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>لوحة الإدارة - متجر الأفق</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* ========== النوافذ الملء ========== */
+        .fullscreen-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(8px);
+            padding: 15px;
+        }
+
+        .fullscreen-content {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            padding: 30px 20px;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            animation: zoomIn 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content {
+                padding: 50px 40px;
+                border-radius: 40px;
+            }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .fullscreen-content .logo-icon {
+            font-size: 4rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .logo-icon {
+                font-size: 6rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        .fullscreen-content .company-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .company-name {
+                font-size: 2.5rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .fullscreen-content .company-image {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin: 0 auto 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .company-image {
+                width: 150px;
+                height: 150px;
+                margin: 0 auto 20px;
+            }
+        }
+
+        .fullscreen-content .login-title {
+            font-size: 1.8rem;
+            color: #212529;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .login-title {
+                font-size: 2rem;
+            }
+        }
+
+        .fullscreen-content .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 1rem;
+            border: 2px solid #dee2e6;
+            border-radius: 50px;
+            margin: 12px 0;
+            direction: ltr;
+            text-align: left;
+            background-color: white;
+            transition: border-color 0.2s;
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .input-field {
+                padding: 16px 20px;
+                font-size: 1.2rem;
+                margin: 15px 0;
+            }
+        }
+
+        .fullscreen-content .input-field:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .fullscreen-content .modal-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            border: 1px solid #007bff;
+            box-shadow: 0 10px 20px rgba(0,123,255,0.3);
+            width: 100%;
+            max-width: 280px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 480px) {
+            .fullscreen-content .modal-btn {
+                padding: 16px 50px;
+                font-size: 1.4rem;
+                max-width: 300px;
+                margin-top: 20px;
+            }
+        }
+
+        .fullscreen-content .modal-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .fullscreen-content .modal-btn:active {
+            transform: translateY(0);
+        }
+
+        /* زر بصمة الإصبع في شاشة تسجيل الدخول */
+        .fingerprint-login-btn {
+            background: linear-gradient(145deg, #6c757d, #495057);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #6c757d;
+            box-shadow: 0 10px 20px rgba(108, 117, 125, 0.3);
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .fingerprint-login-btn.available {
+            background: linear-gradient(145deg, #28a745, #218838);
+            border-color: #28a745;
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .fingerprint-login-btn.scanning {
+            background: linear-gradient(145deg, #ffc107, #e0a800);
+            border-color: #ffc107;
+            animation: pulse 1.5s infinite;
+            pointer-events: none;
+        }
+
+        .fingerprint-login-btn i {
+            font-size: 1.3rem;
+        }
+
+        .fingerprint-login-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .fingerprint-login-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #6c757d;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .or-divider span {
+            padding: 0 10px;
+            font-size: 0.9rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== لوحة الإدارة الرئيسية ========== */
+        .admin-panel {
+            background: white;
+            border-radius: 30px;
+            padding: 25px 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .admin-panel {
+                border-radius: 40px;
+                padding: 40px 30px;
+            }
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .admin-header {
+                margin-bottom: 40px;
+                padding-bottom: 20px;
+            }
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .company-logo-small {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 5px 10px;
+            border-radius: 50px;
+            border: 1px solid #dee2e6;
+        }
+
+        @media (min-width: 768px) {
+            .company-logo-small {
+                gap: 10px;
+                padding: 5px 15px;
+            }
+        }
+
+        .company-logo-small img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #007bff;
+        }
+
+        @media (min-width: 768px) {
+            .company-logo-small img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+
+        .company-logo-small .company-name-small {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .company-logo-small .company-name-small {
+                font-size: 1.1rem;
+            }
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-badge {
+            background: linear-gradient(145deg, #007bff, #0056b3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .user-badge {
+                padding: 8px 20px;
+                font-size: 1rem;
+                gap: 10px;
+            }
+        }
+
+        .user-badge i {
+            font-size: 0.9rem;
+            color: white !important;
+        }
+
+        @media (min-width: 768px) {
+            .user-badge i {
+                font-size: 1.1rem;
+            }
+        }
+
+        .admin-header h2 {
+            color: #333;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        @media (min-width: 480px) {
+            .admin-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .admin-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 18px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 25px;
+                margin-top: 30px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+
+        .admin-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .admin-card {
+                border-radius: 30px;
+                padding: 25px 15px;
+            }
+        }
+
+        .admin-card:hover {
+            transform: translateY(-5px);
+            background: #ffffff;
+            border-color: #007bff;
+            box-shadow: 0 15px 30px rgba(0,123,255,0.2);
+        }
+
+        .admin-card i {
+            font-size: 2.2rem;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .admin-card i {
+                font-size: 3rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        .admin-card span {
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #212529;
+        }
+
+        @media (min-width: 768px) {
+            .admin-card span {
+                font-size: 1.2rem;
+            }
+        }
+
+        .admin-card small {
+            display: block;
+            color: #6c757d;
+            margin-top: 5px;
+            font-size: 0.7rem;
+        }
+
+        @media (min-width: 768px) {
+            .admin-card small {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .admin-card small {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* زر بصمة الإصبع في الهيدر */
+        .fingerprint-btn-header {
+            background: linear-gradient(145deg, #17a2b8, #138496);
+            color: white;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #17a2b8;
+            width: 35px;
+            height: 35px;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .fingerprint-btn-header {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .fingerprint-btn-header:hover {
+            background: linear-gradient(145deg, #138496, #117a8b);
+            transform: scale(1.05);
+        }
+
+        .fingerprint-btn-header i {
+            color: white;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .fingerprint-btn-header i {
+                font-size: 1.2rem;
+            }
+        }
+
+        .fingerprint-btn-header.active {
+            background: linear-gradient(145deg, #28a745, #218838);
+            border-color: #28a745;
+        }
+
+        .fingerprint-btn-header.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* نافذة محاكاة برنامج قراءة البصمة */
+        .fingerprint-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            backdrop-filter: blur(10px);
+            padding: 15px;
+        }
+
+        .fingerprint-modal-content {
+            background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.3s ease;
+            border: 1px solid #444;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fingerprint-scanner {
+            background: #0a0a0a;
+            border-radius: 30px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 2px solid #28a745;
+            box-shadow: 0 0 30px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fingerprint-scanner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(40, 167, 69, 0.1) 50%, transparent 70%);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .fingerprint-scanner i {
+            font-size: 6rem;
+            color: #28a745;
+            text-shadow: 0 0 20px rgba(40, 167, 69, 0.5);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .fingerprint-scanner .scan-text {
+            color: #28a745;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+        }
+
+        .fingerprint-scanner .sub-text {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .fingerprint-user-info {
+            background: #333;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .fingerprint-user-info p {
+            margin: 10px 0;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .fingerprint-user-info strong {
+            color: #28a745;
+            margin-left: 10px;
+        }
+
+        .fingerprint-modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .fingerprint-modal-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .fingerprint-modal-btn.register {
+            background: #28a745;
+            color: white;
+        }
+
+        .fingerprint-modal-btn.register:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .fingerprint-modal-btn.cancel {
+            background: #dc3545;
+            color: white;
+        }
+
+        .fingerprint-modal-btn.cancel:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        .fingerprint-modal-btn.close {
+            background: #007bff;
+            color: white;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+
+        .fingerprint-modal-btn.close:hover {
+            background: #0056b3;
+        }
+
+        .fingerprint-modal-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        #fingerprintSuccessMessage {
+            text-align: center;
+            padding: 20px;
+        }
+
+        #fingerprintSuccessMessage i {
+            color: #28a745;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: successPop 0.5s ease;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        #fingerprintSuccessMessage p {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        #fingerprintSuccessMessage small {
+            color: #888;
+            font-size: 0.9rem;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .fingerprint-code {
+            background: #1a1a1a;
+            color: #28a745;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            direction: ltr;
+            text-align: left;
+            margin: 15px 0;
+            border: 1px solid #28a745;
+            word-break: break-all;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #dc3545;
+            width: 35px;
+            height: 35px;
+        }
+
+        @media (min-width: 768px) {
+            .logout-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .fa-sign-out-alt {
+            color: white;
+            font-size: 1rem;
+        }
+
+        .fingerprint-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+
+        .fingerprint-status-badge.active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .fingerprint-status-badge.inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* ========== صفحة إدارة العاملين ========== */
+        .employees-page {
+            background: white;
+            border-radius: 30px;
+            padding: 20px 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            min-height: 100vh;
+        }
+
+        @media (min-width: 768px) {
+            .employees-page {
+                border-radius: 40px;
+                padding: 30px;
+            }
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .page-header {
+                margin-bottom: 30px;
+            }
+        }
+
+        .page-header h2 {
+            font-size: 1.5rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .page-header h2 {
+                font-size: 2rem;
+                gap: 15px;
+            }
+        }
+
+        .back-btn {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 30px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .back-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+        }
+
+        .back-btn:hover {
+            background: #e9ecef;
+            border-color: #007bff;
+            color: #007bff;
+        }
+
+        .add-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .add-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+                gap: 10px;
+            }
+        }
+
+        .add-btn:hover {
+            background: #218838;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 768px) {
+            .table-container {
+                padding: 20px;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        @media (max-width: 767px) {
+            table {
+                min-width: 700px;
+            }
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+            padding: 12px 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (min-width: 768px) {
+            th {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+
+        th:first-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+        th:last-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: middle;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            td {
+                padding: 12px 10px;
+                font-size: 1rem;
+            }
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f1f3f5;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+        }
+
+        @media (min-width: 768px) {
+            input, select {
+                padding: 8px 12px;
+                border-radius: 10px;
+                font-size: 1rem;
+            }
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        input:disabled, select:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 6px 8px;
+            padding-left: 30px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-family: inherit;
+        }
+
+        @media (min-width: 768px) {
+            .password-input {
+                padding: 8px 12px;
+                padding-left: 35px;
+                border-radius: 10px;
+                font-size: 1rem;
+            }
+        }
+
+        .password-input:disabled + .toggle-password {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 8px;
+            cursor: pointer;
+            color: #6c757d;
+            font-size: 0.9rem;
+            background: none;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .toggle-password {
+                left: 10px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .toggle-password:hover:not(:disabled) {
+            color: #007bff;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .action-buttons {
+                gap: 8px;
+            }
+        }
+
+        .save-btn, .delete-btn, .edit-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .save-btn, .delete-btn, .edit-btn {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                font-size: 1.2rem;
+            }
+        }
+
+        .save-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #bd2130;
+            transform: scale(1.05);
+        }
+
+        .edit-btn {
+            background: #ffc107;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #e0a800;
+            transform: scale(1.05);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            backdrop-filter: blur(5px);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @media (min-width: 768px) {
+            .spinner {
+                width: 50px;
+                height: 50px;
+                border: 5px solid #f3f3f3;
+                border-top: 5px solid #007bff;
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer-info {
+            margin-top: 20px;
+            text-align: center;
+            color: #6c757d;
+            padding: 15px;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-info {
+                margin-top: 20px;
+                padding: 20px;
+                font-size: 1rem;
+            }
+        }
+
+        .sync-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .sync-status {
+                padding: 5px 15px;
+                font-size: 0.9rem;
+                margin-right: 15px;
+            }
+        }
+
+        .sync-status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .sync-status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .sync-status.syncing {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .new-row {
+            background-color: #d4edda !important;
+        }
+
+        .new-row td {
+            background-color: #d4edda !important;
+        }
+
+        .admin-card:has(.fa-cash-register) {
+            background: linear-gradient(145deg, #f8f9fa, #e8f4ff);
+            border-color: #007bff;
+        }
+
+        .admin-card:has(.fa-cash-register):hover {
+            background: linear-gradient(145deg, #ffffff, #d4edda);
+            border-color: #007bff;
+            box-shadow: 0 15px 30px rgba(40, 167, 69, 0.2);
+        }
+
+        .admin-card:has(.fa-cash-register) i {
+            color: #007bff;
+        }
+
+        @media (max-width: 360px) {
+            .icons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .fullscreen-content {
+                padding: 20px 15px;
+            }
+            
+            .fullscreen-content .login-title {
+                font-size: 1.5rem;
+            }
+            
+            .fullscreen-content .modal-btn {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1600px;
+            }
+            
+            .icons-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginModal" class="fullscreen-modal">
+        <div class="fullscreen-content">
+            <i class="fas fa-lock" style="font-size:4rem; color:#28a745; margin-bottom:20px;"></i>
+            <div class="login-title">تسجيل الدخول</div>
+            <input type="tel" id="phone" class="input-field" placeholder="رقم الهاتف" inputmode="numeric">
+            <input type="password" id="password" class="input-field" placeholder="كلمة المرور">
+            <button class="modal-btn" id="loginBtn">دخول</button>
+            
+            <!-- حاوية بصمة الإصبع -->
+            <div id="loginFingerprintContainer" class="hidden" style="margin-top: 20px;">
+                <div class="or-divider">
+                    <span>أو</span>
+                </div>
+                <button class="fingerprint-login-btn" id="loginFingerprintBtn">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>تسجيل الدخول بالبصمة</span>
+                </button>
+                <div id="loginFingerprintMessage" style="font-size: 0.9rem; color: #6c757d; margin-top: 10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة الترحيب بالشركة -->
+    <div id="welcomeModal" class="fullscreen-modal hidden">
+        <div class="fullscreen-content" id="welcomeContent"></div>
+    </div>
+
+    <!-- نافذة محاكاة برنامج قراءة البصمة -->
+    <div id="fingerprintModal" class="fingerprint-modal hidden">
+        <div class="fingerprint-modal-content">
+            <div class="fingerprint-scanner">
+                <i class="fas fa-fingerprint"></i>
+                <div class="scan-text" id="scanStatus">بصمة الإصبع</div>
+                <div class="sub-text" id="scanSubStatus">برنامج محاكاة قارئ البصمة</div>
+            </div>
+            
+            <div class="fingerprint-user-info" id="fingerprintUserInfo">
+                <p><strong>المستخدم:</strong> <span id="modalUserName">---</span></p>
+                <p><strong>رقم الهاتف:</strong> <span id="modalUserPhone">---</span></p>
+            </div>
+            
+            <div class="fingerprint-modal-buttons" id="fingerprintModalButtons">
+                <button class="fingerprint-modal-btn register" id="registerFingerprintBtn">
+                    <i class="fas fa-fingerprint"></i>
+                    قراءة البصمة وتسجيلها
+                </button>
+                <button class="fingerprint-modal-btn cancel" id="cancelFingerprintBtn">
+                    <i class="fas fa-times"></i>
+                    إلغاء
+                </button>
+            </div>
+            
+            <!-- رسالة النجاح -->
+            <div id="fingerprintSuccessMessage" class="hidden">
+                <i class="fas fa-check-circle"></i>
+                <p>تم تسجيل البصمة بنجاح!</p>
+                <small>رمز البصمة المخزن:</small>
+                <div class="fingerprint-code" id="fingerprintCode"></div>
+                <button class="fingerprint-modal-btn close" id="closeFingerprintModalBtn">
+                    <i class="fas fa-check"></i>
+                    تم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة الإدارة الرئيسية -->
+    <div id="adminPanel" class="container hidden">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <div class="header-left">
+                    <div id="companyLogoSmall" class="company-logo-small hidden"></div>
+                    <h2>لوحة التحكم</h2>
+                </div>
+                <div class="user-info">
+                    <div class="user-badge" id="userPhoneDisplay">
+                        <i class="fas fa-user"></i>
+                        <span class="user-phone">********</span>
+                    </div>
+                    <span id="fingerprintStatusBadge" class="fingerprint-status-badge inactive hidden">
+                        <i class="fas fa-fingerprint"></i>
+                        <span>البصمة غير مفعلة</span>
+                    </span>
+                    <!-- زر بصمة الإصبع -->
+                    <button class="fingerprint-btn-header" id="fingerprintHeaderBtn" title="تفعيل بصمة الإصبع">
+                        <i class="fas fa-fingerprint"></i>
+                    </button>
+                    <button class="logout-btn" id="logoutAdminBtn"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+            <div class="icons-grid" id="adminCardsGrid">
+                <!-- إدارة العاملين -->
+                <div class="admin-card" id="employeesManagementCard" onclick="showEmployeesPage()" style="display: none;">
+                    <i class="fas fa-users-cog"></i>
+                    <span>إدارة العاملين</span>
+                    <small>الموظفين والصلاحيات</small>
+                </div>
+                
+                <!-- أيقونة الكاشير -->
+                <div class="admin-card" onclick="openCashier()">
+                    <i class="fas fa-cash-register"></i>
+                    <span>الكاشير</span>
+                    <small>نقطة البيع</small>
+                </div>
+                
+                <!-- باقي الأيقونات -->
+                <div class="admin-card">
+                    <i class="fas fa-box-open"></i>
+                    <span>إدارة المنتجات</span>
+                    <small>إضافة / تعديل / حذف</small>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>إدارة الطلبات</span>
+                    <small>عرض وتحديث الحالات</small>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>إدارة المناطق</span>
+                    <small>توصيل وشحن</small>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-layer-group"></i>
+                    <span>إدارة الأقسام</span>
+                    <small>تصنيف المنتجات</small>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-file-invoice"></i>
+                    <span>إدارة الفواتير</span>
+                    <small>طباعة وإصدار</small>
+                </div>
+                <div class="admin-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>إدارة التقارير</span>
+                    <small>إحصائيات وبيانات</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة إدارة العاملين -->
+    <div id="employeesPage" class="container hidden">
+        <div class="employees-page">
+            <div class="page-header">
+                <h2>
+                    <i class="fas fa-users-cog" style="color: #007bff;"></i>
+                    إدارة العاملين
+                    <span id="syncStatus" class="sync-status success">
+                        <i class="fas fa-check-circle"></i> متصل
+                    </span>
+                </h2>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="add-btn" id="addEmployeeBtn" onclick="addNewRow()">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="back-btn" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="back-btn" onclick="hideEmployeesPage()">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="employeesTable">
+                    <thead>
+                        <tr>
+                            <th>رقم الهاتف</th>
+                            <th>كلمة المرور</th>
+                            <th>الاسم</th>
+                            <th>المهنة</th>
+                            <th>الصلاحية</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+            <div class="footer-info">
+                <i class="fas fa-info-circle"></i>
+                يمكنك التعديل مباشرة على البيانات ثم الضغط على حفظ - جميع البيانات محفوظة في Google Sheets
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        // ========== الإعدادات ==========
+          const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbwMyCxlkyR1OmVp-SWHNtHrbHcd9w7we22Af5DTRjxTdfai1C_hFy4PICRUEMzgpM21/exec';
+        const COMPANY_API_URL = 'https://script.google.com/macros/s/AKfycbwK5POaWhlPhOsKRqQL40I6rHZoiegEnPwQwy7OC92FFgHVfJbfRjiGWHz-VtTQV_U/exec';
+        
+        // عناصر DOM
+        const login = document.getElementById('loginModal');
+        const welcome = document.getElementById('welcomeModal');
+        const welcomeContent = document.getElementById('welcomeContent');
+        const adminPanel = document.getElementById('adminPanel');
+        const employeesPage = document.getElementById('employeesPage');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutAdminBtn');
+        const tableBody = document.getElementById('tableBody');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const syncStatus = document.getElementById('syncStatus');
+        const employeesManagementCard = document.getElementById('employeesManagementCard');
+        const userPhoneDisplay = document.getElementById('userPhoneDisplay').querySelector('.user-phone');
+        const companyLogoSmall = document.getElementById('companyLogoSmall');
+        
+        // عناصر بصمة الإصبع
+        const fingerprintHeaderBtn = document.getElementById('fingerprintHeaderBtn');
+        const fingerprintStatusBadge = document.getElementById('fingerprintStatusBadge');
+        const fingerprintModal = document.getElementById('fingerprintModal');
+        const scanStatus = document.getElementById('scanStatus');
+        const scanSubStatus = document.getElementById('scanSubStatus');
+        const modalUserName = document.getElementById('modalUserName');
+        const modalUserPhone = document.getElementById('modalUserPhone');
+        const registerFingerprintBtn = document.getElementById('registerFingerprintBtn');
+        const cancelFingerprintBtn = document.getElementById('cancelFingerprintBtn');
+        const closeFingerprintModalBtn = document.getElementById('closeFingerprintModalBtn');
+        const fingerprintModalButtons = document.getElementById('fingerprintModalButtons');
+        const fingerprintSuccessMessage = document.getElementById('fingerprintSuccessMessage');
+        const fingerprintCode = document.getElementById('fingerprintCode');
+        
+        // عناصر بصمة الإصبع في شاشة الدخول
+        const loginFingerprintContainer = document.getElementById('loginFingerprintContainer');
+        const loginFingerprintBtn = document.getElementById('loginFingerprintBtn');
+        const loginFingerprintMessage = document.getElementById('loginFingerprintMessage');
+
+        // متغيرات
+        let employeesData = [];
+        let jsonpCallbackCounter = 0;
+        let currentUser = null;
+        let companyData = null;
+
+        // ========== دوال بصمة الإصبع الحقيقية (WebAuthn) ==========
+
+        // التحقق من دعم المتصفح لبصمة الإصبع
+        function isFingerprintSupported() {
+            return window.PublicKeyCredential && 
+                   typeof window.PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === 'function';
+        }
+
+        // التحقق من البيئة الآمنة
+        function isSecureEnvironment() {
+            return window.isSecureContext || 
+                   window.location.hostname === 'localhost' || 
+                   window.location.hostname === '127.0.0.1';
+        }
+
+        // فتح نافذة محاكاة قارئ البصمة
+        function openFingerprintModal() {
+            // عرض بيانات المستخدم
+            modalUserName.textContent = currentUser.name;
+            modalUserPhone.textContent = currentUser.phone;
+            
+            // إعادة تعيين حالة النافذة
+            scanStatus.textContent = 'بصمة الإصبع';
+            scanStatus.style.color = '#28a745';
+            scanSubStatus.textContent = 'برنامج محاكاة قارئ البصمة';
+            fingerprintModalButtons.classList.remove('hidden');
+            fingerprintSuccessMessage.classList.add('hidden');
+            registerFingerprintBtn.disabled = false;
+            registerFingerprintBtn.innerHTML = '<i class="fas fa-fingerprint"></i> قراءة البصمة وتسجيلها';
+            
+            fingerprintModal.classList.remove('hidden');
+        }
+
+        // إغلاق نافذة البصمة
+        function closeFingerprintModal() {
+            fingerprintModal.classList.add('hidden');
+        }
+
+        // تسجيل بصمة الإصبع الحقيقية
+        async function registerFingerprint() {
+            try {
+                // التحقق من البيئة الآمنة
+                if (!isSecureEnvironment()) {
+                    alert('بصمة الإصبع تحتاج إلى بيئة آمنة (HTTPS أو localhost)');
+                    return;
+                }
+
+                // التحقق من دعم البصمة
+                if (!isFingerprintSupported()) {
+                    alert('المتصفح لا يدعم بصمة الإصبع');
+                    return;
+                }
+
+                // تحديث حالة النافذة
+                scanStatus.textContent = 'جاري قراءة البصمة...';
+                scanStatus.style.color = '#ffc107';
+                scanSubStatus.textContent = 'الرجاء وضع إصبعك على المستشعر';
+                registerFingerprintBtn.disabled = true;
+                registerFingerprintBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري القراءة...';
+
+                // إنشاء تحدي عشوائي
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+                
+                const userIdBytes = new TextEncoder().encode(currentUser.id.toString());
+                
+                // إعداد خيارات التسجيل
+                const publicKey = {
+                    challenge: challenge,
+                    rp: {
+                        name: "متجر الأفق",
+                        id: window.location.hostname
+                    },
+                    user: {
+                        id: userIdBytes,
+                        name: currentUser.phone,
+                        displayName: currentUser.name
+                    },
+                    pubKeyCredParams: [
+                        { type: "public-key", alg: -7 },
+                        { type: "public-key", alg: -257 }
+                    ],
+                    authenticatorSelection: {
+                        authenticatorAttachment: "platform",
+                        userVerification: "required"
+                    },
+                    timeout: 60000,
+                    attestation: "none"
+                };
+                
+                // طلب تسجيل بصمة الإصبع
+                const credential = await navigator.credentials.create({ publicKey });
+                
+                // تحويل credential ID إلى نص
+                const credentialId = btoa(String.fromCharCode(...new Uint8Array(credential.rawId)));
+                
+                // حفظ في السيرفر (Excel)
+                scanSubStatus.textContent = 'جاري حفظ البيانات...';
+                
+                const saveResult = await jsonpRequest(
+                    `${SHEET_API_URL}?action=saveFingerprint&id=${currentUser.id}&fingerprint=${encodeURIComponent(credentialId)}`,
+                    'saveFingerprint'
+                );
+                
+                if (saveResult.status === 'success') {
+                    // تحديث currentUser
+                    currentUser.fingerprint = credentialId;
+                    
+                    // عرض رمز البصمة
+                    fingerprintCode.textContent = credentialId;
+                    
+                    // إظهار رسالة النجاح
+                    scanStatus.textContent = 'تمت القراءة بنجاح!';
+                    scanStatus.style.color = '#28a745';
+                    fingerprintModalButtons.classList.add('hidden');
+                    fingerprintSuccessMessage.classList.remove('hidden');
+                    
+                    // تحديث حالة الزر
+                    await updateFingerprintHeaderButton();
+                    
+                    // تحديث قائمة المستخدمين في شاشة الدخول
+                    await updateLoginFingerprintButton();
+                    
+                } else {
+                    throw new Error(saveResult.message || 'فشل في حفظ البصمة');
+                }
+                
+            } catch (error) {
+                console.error('خطأ في تسجيل بصمة الإصبع:', error);
+                
+                // عرض الخطأ
+                scanStatus.textContent = 'فشل في القراءة';
+                scanStatus.style.color = '#dc3545';
+                scanSubStatus.textContent = error.message || 'حدث خطأ غير متوقع';
+                
+                // إعادة الزر إلى حالته الطبيعية
+                registerFingerprintBtn.disabled = false;
+                registerFingerprintBtn.innerHTML = '<i class="fas fa-fingerprint"></i> إعادة المحاولة';
+            }
+        }
+
+        // تسجيل الدخول بالبصمة
+        async function loginWithFingerprint() {
+            try {
+                // التحقق من البيئة الآمنة
+                if (!isSecureEnvironment()) {
+                    loginFingerprintMessage.innerHTML = '<i class="fas fa-exclamation-triangle"></i> بصمة الإصبع تحتاج HTTPS';
+                    loginFingerprintMessage.style.color = '#dc3545';
+                    return;
+                }
+
+                // التحقق من دعم البصمة
+                if (!isFingerprintSupported()) {
+                    loginFingerprintMessage.innerHTML = '<i class="fas fa-exclamation-triangle"></i> المتصفح لا يدعم بصمة الإصبع';
+                    loginFingerprintMessage.style.color = '#dc3545';
+                    return;
+                }
+
+                loginFingerprintBtn.classList.add('scanning');
+                loginFingerprintBtn.innerHTML = '<i class="fas fa-fingerprint"></i><span>جاري قراءة البصمة...</span>';
+                loginFingerprintMessage.innerHTML = '<i class="fas fa-spinner fa-spin"></i> الرجاء وضع إصبعك على المستشعر';
+
+                // إنشاء تحدي عشوائي
+                const challenge = new Uint8Array(32);
+                window.crypto.getRandomValues(challenge);
+
+                // طلب التحقق من البصمة
+                const assertion = await navigator.credentials.get({
+                    publicKey: {
+                        challenge: challenge,
+                        userVerification: "required",
+                        timeout: 60000
+                    }
+                });
+
+                const credentialId = btoa(String.fromCharCode(...new Uint8Array(assertion.rawId)));
+
+                // البحث عن المستخدم في السيرفر باستخدام رمز البصمة
+                loginFingerprintMessage.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحقق من البيانات...';
+                
+                // استدعاء API للتحقق من البصمة
+                const loginResult = await jsonpRequest(
+                    `${SHEET_API_URL}?action=loginWithFingerprint&fingerprint=${encodeURIComponent(credentialId)}`,
+                    'loginWithFingerprint'
+                );
+
+                if (loginResult.status === 'success' && loginResult.user) {
+                    currentUser = loginResult.user;
+                    
+                    // إكمال عملية الدخول
+                    await completeLogin();
+                    
+                    showNotification('مرحباً ' + currentUser.name, 'success');
+                } else {
+                    throw new Error('البصمة غير مسجلة في النظام');
+                }
+
+            } catch (error) {
+                console.error('Fingerprint login error:', error);
+                loginFingerprintMessage.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + error.message;
+                loginFingerprintMessage.style.color = '#dc3545';
+            } finally {
+                loginFingerprintBtn.classList.remove('scanning');
+                loginFingerprintBtn.innerHTML = '<i class="fas fa-fingerprint"></i><span>تسجيل الدخول بالبصمة</span>';
+            }
+        }
+
+        // تحديث حالة زر بصمة الإصبع
+        async function updateFingerprintHeaderButton() {
+            if (!currentUser) {
+                fingerprintHeaderBtn.classList.add('hidden');
+                fingerprintStatusBadge.classList.add('hidden');
+                return;
+            }
+
+            // التحقق من دعم البصمة
+            const supported = isFingerprintSupported() && isSecureEnvironment();
+            
+            if (!supported) {
+                fingerprintHeaderBtn.classList.add('disabled');
+                fingerprintHeaderBtn.title = 'البيئة غير آمنة أو المتصفح لا يدعم البصمة';
+                fingerprintHeaderBtn.classList.remove('hidden');
+                fingerprintStatusBadge.classList.add('hidden');
+                return;
+            }
+
+            const hasFingerprint = currentUser.fingerprint && currentUser.fingerprint !== '';
+            
+            if (hasFingerprint) {
+                fingerprintHeaderBtn.classList.add('active');
+                fingerprintHeaderBtn.title = 'بصمة الإصبع مفعلة';
+                
+                fingerprintStatusBadge.classList.remove('hidden', 'inactive');
+                fingerprintStatusBadge.classList.add('active');
+                fingerprintStatusBadge.innerHTML = '<i class="fas fa-check-circle"></i> البصمة مفعلة';
+            } else {
+                fingerprintHeaderBtn.classList.remove('active');
+                fingerprintHeaderBtn.title = 'تفعيل بصمة الإصبع';
+                
+                fingerprintStatusBadge.classList.remove('hidden', 'active');
+                fingerprintStatusBadge.classList.add('inactive');
+                fingerprintStatusBadge.innerHTML = '<i class="fas fa-times-circle"></i> البصمة غير مفعلة';
+            }
+            fingerprintHeaderBtn.classList.remove('hidden', 'disabled');
+        }
+
+        // تحديث زر الدخول بالبصمة
+        async function updateLoginFingerprintButton() {
+            const supported = isFingerprintSupported() && isSecureEnvironment();
+            
+            if (supported) {
+                loginFingerprintContainer.classList.remove('hidden');
+                loginFingerprintMessage.innerHTML = '<i class="fas fa-info-circle"></i> اضغط لاستخدام بصمة الإصبع';
+                loginFingerprintMessage.style.color = '#28a745';
+            } else {
+                loginFingerprintContainer.classList.add('hidden');
+            }
+        }
+
+        // إكمال عملية تسجيل الدخول
+        async function completeLogin() {
+            try {
+                // تحديث واجهة المستخدم
+                updateUserPhoneDisplay();
+                await updateFingerprintHeaderButton();
+                
+                // جلب بيانات الشركة
+                try {
+                    const companyResult = await fetchCompanyData();
+                    if (companyResult) {
+                        updateCompanyLogoInPanel();
+                    }
+                } catch (companyError) {
+                    console.error('خطأ في جلب بيانات الشركة:', companyError);
+                }
+
+                // إخفاء شاشة الدخول وإظهار الترحيب
+                login.classList.add('hidden');
+                welcome.classList.remove('hidden');
+                
+                // عرض شاشة الترحيب
+                await showWelcomeScreen();
+                
+                // إظهار لوحة التحكم
+                adminPanel.classList.remove('hidden');
+                
+                // تطبيق الصلاحيات
+                if (currentUser && currentUser.role) {
+                    applyPermissions(currentUser.role);
+                }
+                
+                // تحديث قائمة المستخدمين في شاشة الدخول
+                await updateLoginFingerprintButton();
+
+            } catch (error) {
+                console.error('Error completing login:', error);
+                showNotification('خطأ في إكمال تسجيل الدخول', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // دالة تحديث عرض رقم المستخدم
+        function updateUserPhoneDisplay() {
+            if (currentUser && currentUser.phone) {
+                const phone = currentUser.phone;
+                const maskedPhone = phone.length > 8 ? 
+                    '*'.repeat(phone.length - 4) + phone.slice(-4) : 
+                    phone;
+                userPhoneDisplay.textContent = maskedPhone;
+            } else {
+                userPhoneDisplay.textContent = '********';
+            }
+        }
+
+        // دالة تحديث عرض شعار الشركة
+        function updateCompanyLogoInPanel() {
+            if (!companyData) return;
+            
+            companyLogoSmall.classList.remove('hidden');
+            companyLogoSmall.innerHTML = '';
+            
+            if (companyData.CompImage && companyData.CompImage.trim() !== '') {
+                const img = document.createElement('img');
+                img.src = companyData.CompImage;
+                img.alt = 'شعار الشركة';
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const firstChar = document.createElement('div');
+                    firstChar.style.cssText = 'width: 35px; height: 35px; border-radius: 50%; background: #007bff; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold;';
+                    firstChar.textContent = (companyData.CompName || '').charAt(0) || '';
+                    companyLogoSmall.appendChild(firstChar);
+                };
+                companyLogoSmall.appendChild(img);
+            } else {
+                const firstChar = (companyData.CompName || '').charAt(0) || '';
+                if (firstChar) {
+                    const charDiv = document.createElement('div');
+                    charDiv.style.cssText = 'width: 35px; height: 35px; border-radius: 50%; background: #007bff; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold;';
+                    charDiv.textContent = firstChar;
+                    companyLogoSmall.appendChild(charDiv);
+                }
+            }
+            
+            if (companyData.CompName) {
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'company-name-small';
+                nameSpan.textContent = companyData.CompName;
+                companyLogoSmall.appendChild(nameSpan);
+            }
+        }
+
+        // دالة عرض شاشة الترحيب بالشركة
+       function showWelcomeScreen() {
+    return new Promise((resolve) => {
+        welcomeContent.innerHTML = '';
+        
+        if (companyData) {
+            if (companyData.CompImage && companyData.CompImage.trim() !== '') {
+                const img = document.createElement('img');
+                img.src = companyData.CompImage;
+                img.alt = 'شعار الشركة';
+                img.className = 'company-image';
+                img.onerror = function() {
+                    this.outerHTML = '<i class="fas fa-store-alt logo-icon"></i>';
+                };
+                welcomeContent.appendChild(img);
+            } else {
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-store-alt logo-icon';
+                welcomeContent.appendChild(icon);
+            }
+            
+            const companyName = document.createElement('div');
+            companyName.className = 'company-name';
+            companyName.textContent = companyData.CompName || 'متجر الأفق';
+            welcomeContent.appendChild(companyName);
+        } else {
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-store-alt logo-icon';
+            welcomeContent.appendChild(icon);
+            
+            const companyName = document.createElement('div');
+            companyName.className = 'company-name';
+            companyName.textContent = 'متجر الأفق';
+            welcomeContent.appendChild(companyName);
+        }
+        
+        const subtitle = document.createElement('div');
+        subtitle.style.cssText = 'font-size:1.5rem; color:#6c757d; margin-top: 10px;';
+        subtitle.textContent = 'لوحة الإدارة';
+        welcomeContent.appendChild(subtitle);
+        
+        hideLoading();
+        
+        // إخفاء شاشة الدخول وإظهار شاشة الترحيب
+        login.classList.add('hidden');
+        welcome.classList.remove('hidden');
+        
+        // بعد ثانيتين، إخفاء شاشة الترحيب وإظهار لوحة التحكم
+        setTimeout(() => {
+            welcome.classList.add('hidden');
+            adminPanel.classList.remove('hidden');
+            resolve();
+        }, 2000);
+    });
+}
+
+        // جلب بيانات الشركة
+        async function fetchCompanyData() {
+            return new Promise(async (resolve, reject) => {
+                try {
+                    const result = await jsonpRequest(`${COMPANY_API_URL}?action=getFirstCompany`, 'getCompany');
+                    
+                    if (result.status === 200 && result.company) {
+                        companyData = result.company;
+                        resolve(companyData);
+                    } else {
+                        resolve(null);
+                    }
+                } catch (error) {
+                    console.error('خطأ في جلب بيانات الشركة:', error);
+                    reject(error);
+                }
+            });
+        }
+
+        // دوال المساعدة
+        function showLoading() {
+            loadingOverlay.classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            loadingOverlay.classList.add('hidden');
+        }
+
+        function updateSyncStatus(type, message) {
+            syncStatus.className = 'sync-status ' + type;
+            if (type === 'success') {
+                syncStatus.innerHTML = '<i class="fas fa-check-circle"></i> ' + message;
+            } else if (type === 'error') {
+                syncStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + message;
+            } else if (type === 'syncing') {
+                syncStatus.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> ' + message;
+            }
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? '#28a745' : '#dc3545'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 50px;
+                font-size: 0.9rem;
+                z-index: 100000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideDown 0.3s ease;
+                direction: rtl;
+                text-align: center;
+                max-width: 90%;
+                width: auto;
+            `;
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function jsonpRequest(url, callbackName) {
+            return new Promise((resolve, reject) => {
+                const callback = 'callback_' + jsonpCallbackCounter++;
+                const fullUrl = url + '&callback=' + callback;
+                
+                window[callback] = function(data) {
+                    delete window[callback];
+                    document.head.removeChild(script);
+                    resolve(data);
+                };
+                
+                const script = document.createElement('script');
+                script.src = fullUrl;
+                script.onerror = function() {
+                    delete window[callback];
+                    document.head.removeChild(script);
+                    reject(new Error('فشل في تحميل البيانات'));
+                };
+                
+                document.head.appendChild(script);
+                
+                setTimeout(() => {
+                    if (window[callback]) {
+                        delete window[callback];
+                        document.head.removeChild(script);
+                        reject(new Error('انتهت مهلة الاتصال'));
+                    }
+                }, 10000);
+            });
+        }
+
+        async function fetchEmployees() {
+            showLoading();
+            updateSyncStatus('syncing', 'جاري التحميل...');
+            
+            try {
+                const result = await jsonpRequest(`${SHEET_API_URL}?action=getEmployees`, 'getEmployees');
+                
+                if (result.status === 'success') {
+                    employeesData = result.employees || [];
+                    renderEmployeesTable();
+                    updateSyncStatus('success', 'تم التحديث');
+                    showNotification('تم تحميل البيانات بنجاح', 'success');
+                } else {
+                    throw new Error(result.message || 'فشل في تحميل البيانات');
+                }
+            } catch (error) {
+                console.error('Error fetching employees:', error);
+                updateSyncStatus('error', 'خطأ في الاتصال');
+                showNotification('فشل في تحميل البيانات: ' + error.message, 'error');
+                
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 50px; color: #dc3545;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                            فشل في تحميل البيانات
+                            <div style="font-size: 0.9rem; margin-top: 10px; color: #6c757d;">
+                                ${error.message}
+                            </div>
+                            <button onclick="refreshData()" style="margin-top: 15px; padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                <i class="fas fa-sync-alt"></i> إعادة المحاولة
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function addEmployeeToSheet(employee) {
+            showLoading();
+            
+            try {
+                const result = await jsonpRequest(`${SHEET_API_URL}?action=addEmployee&name=${encodeURIComponent(employee.name)}&phone=${encodeURIComponent(employee.phone)}&password=${encodeURIComponent(employee.password)}&job=${encodeURIComponent(employee.job)}&role=${encodeURIComponent(employee.role)}`, 'addEmployee');
+                
+                if (result.status === 'success') {
+                    showNotification('تم إضافة العامل بنجاح', 'success');
+                    await fetchEmployees();
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                console.error('Error adding employee:', error);
+                showNotification('فشل في إضافة العامل: ' + error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function updateEmployeeInSheet(employee) {
+            showLoading();
+            
+            try {
+                const result = await jsonpRequest(`${SHEET_API_URL}?action=updateEmployee&id=${employee.id}&name=${encodeURIComponent(employee.name)}&phone=${encodeURIComponent(employee.phone)}&password=${encodeURIComponent(employee.password)}&job=${encodeURIComponent(employee.job)}&role=${encodeURIComponent(employee.role)}`, 'updateEmployee');
+                
+                if (result.status === 'success') {
+                    showNotification('تم تحديث بيانات العامل بنجاح', 'success');
+                    await fetchEmployees();
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                console.error('Error updating employee:', error);
+                showNotification('فشل في تحديث بيانات العامل: ' + error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        async function deleteEmployeeFromSheet(id) {
+            showLoading();
+            
+            try {
+                const result = await jsonpRequest(`${SHEET_API_URL}?action=deleteEmployee&id=${id}`, 'deleteEmployee');
+                
+                if (result.status === 'success') {
+                    showNotification('تم حذف العامل بنجاح', 'success');
+                    await fetchEmployees();
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting employee:', error);
+                showNotification('فشل في حذف العامل: ' + error.message, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function renderEmployeesTable() {
+            tableBody.innerHTML = '';
+            
+            if (employeesData.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = `
+                    <td colspan="6" style="text-align: center; padding: 50px; color: #6c757d;">
+                        <i class="fas fa-users" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+                        لا يوجد عاملين حالياً
+                        <div style="font-size: 0.9rem; margin-top: 10px;">
+                            اضغط على "إضافة عامل جديد" لإضافة أول عامل
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(emptyRow);
+                return;
+            }
+            
+            employeesData.forEach(emp => {
+                const row = document.createElement('tr');
+                row.dataset.id = emp.id;
+                row.dataset.timestamp = emp.timestamp || '';
+                
+                const isAdmin = currentUser && currentUser.role === 'مدير';
+                
+                let roleOptions = '';
+                if (isAdmin) {
+                    roleOptions = `
+                        <select class="role-select">
+                            <option value="مدير" ${emp.role === 'مدير' ? 'selected' : ''}>مدير</option>
+                            <option value="موظف" ${emp.role === 'موظف' ? 'selected' : ''}>موظف</option>
+                            <option value="محاسب" ${emp.role === 'محاسب' ? 'selected' : ''}>محاسب</option>
+                            <option value="سائق" ${emp.role === 'سائق' ? 'selected' : ''}>سائق</option>
+                        </select>
+                    `;
+                } else {
+                    roleOptions = `
+                        <select class="role-select" disabled>
+                            <option value="مدير" ${emp.role === 'مدير' ? 'selected' : ''}>مدير</option>
+                            <option value="موظف" ${emp.role === 'موظف' ? 'selected' : ''}>موظف</option>
+                            <option value="محاسب" ${emp.role === 'محاسب' ? 'selected' : ''}>محاسب</option>
+                            <option value="سائق" ${emp.role === 'سائق' ? 'selected' : ''}>سائق</option>
+                        </select>
+                    `;
+                }
+                
+                const passwordField = `
+                    <div class="password-wrapper">
+                        <input type="password" class="password-input" value="${escapeHtml(emp.password || '')}" placeholder="كلمة المرور" dir="ltr" data-id="${emp.id}" ${!isAdmin ? 'disabled' : ''}>
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility(this, ${emp.id})" ${!isAdmin ? 'disabled' : ''}>
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                `;
+                
+                row.innerHTML = `
+                    <td><input type="tel" class="phone-input" value="${escapeHtml(emp.phone || '')}" placeholder="رقم الهاتف" dir="ltr" ${!isAdmin ? 'disabled' : ''}></td>
+                    <td>
+                        ${passwordField}
+                    </td>
+                    <td><input type="text" class="name-input" value="${escapeHtml(emp.name || '')}" placeholder="الاسم" ${!isAdmin ? 'disabled' : ''}></td>
+                    <td><input type="text" class="job-input" value="${escapeHtml(emp.job || '')}" placeholder="المهنة" ${!isAdmin ? 'disabled' : ''}></td>
+                    <td>
+                        ${roleOptions}
+                    </td>
+                    <td class="action-buttons">
+                        ${isAdmin ? `
+                            <button class="save-btn" onclick="saveRow(this)" title="حفظ">
+                                <i class="fas fa-save"></i>
+                            </button>
+                            <button class="delete-btn" onclick="deleteRow(this)" title="حذف">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : `
+                            <span style="color: #6c757d; font-size: 0.9rem;">عرض فقط</span>
+                        `}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        window.togglePasswordVisibility = function(button, employeeId) {
+            if (button.disabled) return;
+            
+            const wrapper = button.closest('.password-wrapper');
+            const passwordInput = wrapper.querySelector('.password-input');
+            const icon = button.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        };
+
+        function escapeHtml(unsafe) {
+            if (unsafe === null || unsafe === undefined) return '';
+            unsafe = String(unsafe);
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        window.saveRow = async function(button) {
+            const row = button.closest('tr');
+            const id = parseInt(row.dataset.id);
+            
+            if (isNaN(id) || id < 1) {
+                showNotification('خطأ في معرف العامل', 'error');
+                return;
+            }
+            
+            const inputs = row.querySelectorAll('input');
+            const select = row.querySelector('select');
+            
+            const phone = inputs[0].value.trim();
+            const name = inputs[2].value.trim();
+            
+            if (!phone) {
+                showNotification('رقم الهاتف مطلوب', 'error');
+                inputs[0].focus();
+                return;
+            }
+            
+            if (!name) {
+                showNotification('الاسم مطلوب', 'error');
+                inputs[2].focus();
+                return;
+            }
+            
+            const employee = {
+                id: id,
+                phone: phone,
+                password: inputs[1].value.trim(),
+                name: name,
+                job: inputs[3].value.trim(),
+                role: select.value
+            };
+            
+            await updateEmployeeInSheet(employee);
+        };
+
+        window.saveNewRow = async function(button) {
+            const row = button.closest('tr');
+            const inputs = row.querySelectorAll('input');
+            const select = row.querySelector('select');
+
+            const phone = inputs[0].value.trim();
+            const password = inputs[1].value.trim();
+            const name = inputs[2].value.trim();
+            const job = inputs[3].value.trim();
+            const role = select.value;
+
+            if (!phone) {
+                showNotification('رقم الهاتف مطلوب', 'error');
+                return;
+            }
+
+            if (!name) {
+                showNotification('الاسم مطلوب', 'error');
+                return;
+            }
+
+            const employee = {
+                phone,
+                password,
+                name,
+                job,
+                role
+            };
+
+            await addEmployeeToSheet(employee);
+        };
+
+        window.deleteRow = async function(button) {
+            if (confirm('هل أنت متأكد من حذف هذا العامل؟')) {
+                const row = button.closest('tr');
+                const id = parseInt(row.dataset.id);
+                
+                if (isNaN(id) || id < 1) {
+                    showNotification('خطأ في معرف العامل', 'error');
+                    return;
+                }
+                
+                await deleteEmployeeFromSheet(id);
+            }
+        };
+
+        window.addNewRow = function() {
+            if (!currentUser || (currentUser.role !== 'مدير' && currentUser.role !== 'موظف')) {
+                showNotification('عذراً، لا تملك صلاحية إضافة عاملين جدد', 'error');
+                return;
+            }
+            
+            const row = document.createElement('tr');
+            row.dataset.id = '';
+            row.classList.add('new-row');
+
+            let roleOptions = '';
+            if (currentUser.role === 'مدير') {
+                roleOptions = `
+                    <select class="role-select">
+                        <option value="موظف" selected>موظف</option>
+                        <option value="محاسب">محاسب</option>
+                        <option value="سائق">سائق</option>
+                        <option value="مدير">مدير</option>
+                    </select>
+                `;
+            } else {
+                roleOptions = `
+                    <select class="role-select">
+                        <option value="موظف" selected>موظف</option>
+                        <option value="محاسب">محاسب</option>
+                        <option value="سائق">سائق</option>
+                    </select>
+                `;
+            }
+
+            row.innerHTML = `
+                <td><input type="tel" class="phone-input" placeholder="رقم الهاتف" dir="ltr"></td>
+                <td>
+                    <div class="password-wrapper">
+                        <input type="password" class="password-input" placeholder="كلمة المرور" dir="ltr">
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility(this, 'new')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </td>
+                <td><input type="text" class="name-input" placeholder="الاسم"></td>
+                <td><input type="text" class="job-input" placeholder="المهنة"></td>
+                <td>
+                    ${roleOptions}
+                </td>
+                <td class="action-buttons">
+                    <button class="save-btn" onclick="saveNewRow(this)" title="حفظ">
+                        <i class="fas fa-save"></i>
+                    </button>
+                    <button class="delete-btn" onclick="this.closest('tr').remove()" title="إلغاء">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            `;
+
+            tableBody.prepend(row);
+        };
+
+        window.refreshData = async function() {
+            await fetchEmployees();
+        };
+
+        window.showEmployeesPage = async function() {
+            adminPanel.classList.add('hidden');
+            employeesPage.classList.remove('hidden');
+            
+            if (currentUser) {
+                if (currentUser.role === 'مدير' || currentUser.role === 'موظف') {
+                    addCompanyLogoToEmployeesPage();
+                    await fetchEmployees();
+                } else {
+                    showNotification('عذراً، لا تملك صلاحية الوصول لهذه الصفحة', 'error');
+                    hideEmployeesPage();
+                }
+            } else {
+                hideEmployeesPage();
+            }
+        };
+
+        window.hideEmployeesPage = function() {
+            employeesPage.classList.add('hidden');
+            adminPanel.classList.remove('hidden');
+        };
+
+        function applyPermissions(role) {
+            const cards = document.querySelectorAll('.admin-card');
+            
+            cards.forEach(card => card.style.display = 'none');
+
+            if (!role) return;
+
+            if (role === 'مدير') {
+                cards.forEach(card => card.style.display = 'block');
+                return;
+            }
+
+            if (role === 'موظف') {
+                cards.forEach(card => {
+                    const title = card.querySelector('span').textContent.trim();
+                    if (title !== 'إدارة التقارير') {
+                        card.style.display = 'block';
+                    }
+                });
+                return;
+            }
+
+            if (role === 'محاسب') {
+                cards.forEach(card => {
+                    const title = card.querySelector('span').textContent.trim();
+                    if (title !== 'إدارة العاملين' && title !== 'إدارة التقارير') {
+                        card.style.display = 'block';
+                    }
+                });
+                return;
+            }
+            
+            if (role === 'سائق') {
+                cards.forEach(card => {
+                    const title = card.querySelector('span').textContent.trim();
+                    if (title === 'إدارة الطلبات' || title === 'إدارة المناطق') {
+                        card.style.display = 'block';
+                    }
+                });
+                return;
+            }
+        }
+
+        window.openCashier = function() {
+            showNotification('جاري فتح الكاشير...', 'success');
+            console.log('فتح الكاشير');
+        }
+
+        function addCompanyLogoToEmployeesPage() {
+            if (!companyData) return;
+            
+            const headerTitle = document.querySelector('#employeesPage .page-header h2');
+            if (!headerTitle) return;
+            
+            const oldLogo = document.getElementById('companySmallLogo');
+            if (oldLogo) oldLogo.remove();
+            
+            const logoContainer = document.createElement('span');
+            logoContainer.id = 'companySmallLogo';
+            logoContainer.style.cssText = 'margin-right: 15px; display: inline-flex; align-items: center; gap: 8px;';
+            
+            if (companyData.CompImage && companyData.CompImage.trim() !== '') {
+                const img = document.createElement('img');
+                img.src = companyData.CompImage;
+                img.alt = 'شعار';
+                img.style.cssText = 'width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;';
+                img.onerror = function() {
+                    this.style.display = 'none';
+                };
+                logoContainer.appendChild(img);
+            } else {
+                const firstChar = (companyData.CompName || '').charAt(0) || '';
+                if (firstChar) {
+                    const charDiv = document.createElement('div');
+                    charDiv.style.cssText = 'width: 35px; height: 35px; border-radius: 50%; background: #007bff; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: bold;';
+                    charDiv.textContent = firstChar;
+                    logoContainer.appendChild(charDiv);
+                }
+            }
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.style.cssText = 'font-size: 1rem; color: #6c757d; font-weight: normal;';
+            nameSpan.textContent = companyData.CompName || '';
+            logoContainer.appendChild(nameSpan);
+            
+            headerTitle.appendChild(logoContainer);
+        }
+
+        // ========== بدء التطبيق ==========
+        adminPanel.classList.add('hidden');
+        employeesPage.classList.add('hidden');
+        welcome.classList.add('hidden');
+        login.classList.remove('hidden');
+
+        // تحديث حالة أزرار بصمة الإصبع
+        updateFingerprintHeaderButton();
+        updateLoginFingerprintButton();
+
+        // ========== مستمعي الأحداث ==========
+        
+        // تسجيل الدخول
+        loginBtn.addEventListener('click', async function() {
+            const phone = phoneInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            if (!phone || !password) {
+                showNotification('الرجاء إدخال رقم الهاتف وكلمة المرور', 'error');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const loginResult = await jsonpRequest(
+                    `${SHEET_API_URL}?action=login&phone=${encodeURIComponent(phone)}&password=${encodeURIComponent(password)}`,
+                    'login'
+                );
+
+                if (loginResult.status === 'success') {
+                    currentUser = loginResult.user;
+                    
+                    // تحديث زر بصمة الإصبع
+                    await updateFingerprintHeaderButton();
+                    
+                    try {
+                        const companyResult = await fetchCompanyData();
+                        if (companyResult) {
+                            updateCompanyLogoInPanel();
+                        }
+                    } catch (companyError) {
+                        console.error('خطأ في جلب بيانات الشركة:', companyError);
+                    }
+                    
+                    updateUserPhoneDisplay();
+
+                    await showWelcomeScreen();
+                    
+                    adminPanel.classList.remove('hidden');
+                    applyPermissions(currentUser.role);
+
+                    showNotification('مرحباً ' + currentUser.name, 'success');
+                    
+                } else {
+                    showNotification(loginResult.message || 'خطأ في تسجيل الدخول', 'error');
+                    hideLoading();
+                }
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول:', error);
+                showNotification('خطأ في الاتصال بالخادم', 'error');
+                hideLoading();
+            }
+        });
+
+        // زر بصمة الإصبع في الهيدر
+        fingerprintHeaderBtn.addEventListener('click', async function() {
+            if (fingerprintHeaderBtn.classList.contains('disabled')) {
+                showNotification('البيئة غير آمنة أو المتصفح لا يدعم البصمة', 'error');
+                return;
+            }
+            
+            openFingerprintModal();
+        });
+
+        // زر تسجيل البصمة في النافذة المنبثقة
+        registerFingerprintBtn.addEventListener('click', registerFingerprint);
+
+        // زر إلغاء في النافذة المنبثقة
+        cancelFingerprintBtn.addEventListener('click', closeFingerprintModal);
+
+        // زر إغلاق بعد النجاح
+        closeFingerprintModalBtn.addEventListener('click', closeFingerprintModal);
+
+        // إغلاق النافذة عند النقر خارجها
+        fingerprintModal.addEventListener('click', function(e) {
+            if (e.target === fingerprintModal) {
+                closeFingerprintModal();
+            }
+        });
+
+        // زر تسجيل الدخول بالبصمة
+        loginFingerprintBtn.addEventListener('click', loginWithFingerprint);
+
+        // تسجيل الخروج
+        logoutBtn.addEventListener('click', function() {
+            currentUser = null;
+            phoneInput.value = '';
+            passwordInput.value = '';
+            
+            adminPanel.classList.add('hidden');
+            employeesPage.classList.add('hidden');
+            welcome.classList.add('hidden');
+            companyLogoSmall.classList.add('hidden');
+            
+            // إخفاء أزرار بصمة الإصبع
+            fingerprintHeaderBtn.classList.add('hidden');
+            fingerprintStatusBadge.classList.add('hidden');
+            
+            // تحديث زر الدخول بالبصمة
+            updateLoginFingerprintButton();
+            
+            login.classList.remove('hidden');
+            
+            showNotification('تم تسجيل الخروج', 'success');
+        });
+
+        // إضافة CSS للحركات
+        const style = document.createElement('style');
+        style.textContent = `
+            #companySmallLogo {
+                animation: slideIn 0.3s ease;
+            }
+            
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(-10px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            
+            .company-image {
+                width: 120px;
+                height: 120px;
+                object-fit: contain;
+                margin: 0 auto 20px;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                animation: fadeIn 0.5s ease;
+            }
+            
+            @media (min-width: 480px) {
+                .company-image {
+                    width: 150px;
+                    height: 150px;
+                }
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: scale(0.9); }
+                to { opacity: 1; transform: scale(1); }
+            }
+            
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+            
+            @keyframes slideDown {
+                from { transform: translate(-50%, -100%); opacity: 0; }
+                to { transform: translate(-50%, 0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
